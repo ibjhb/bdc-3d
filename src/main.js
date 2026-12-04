@@ -117,9 +117,9 @@ if (!renderer.isSoftware3D) {
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x9bd0e8); // Bright Florida coastal sky
-scene.fog = new THREE.Fog(0x9bd0e8, 28, 125);
+scene.fog = new THREE.Fog(0x9bd0e8, 55, 195);
 
-const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.06, 220);
+const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.06, 260);
 
 // Warm Florida Gulf sunlight pouring through West mulled windows + soft coastal bounce
 const hemiLight = new THREE.HemisphereLight(0xeef8ff, 0xd8cbb8, 0.85);

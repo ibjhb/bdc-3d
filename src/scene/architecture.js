@@ -711,12 +711,12 @@ export function buildArchitecture(scene) {
     name: 'Condenser_Pad',
   });
 
-  // Walkable ground-level perimeter: player can walk out the North entry door & around the West corner to the pool deck!
+  // Walkable ground-level perimeter: walk out the North door, around to the pool deck, and even out to the parking lot!
   wallColliders.push(
-    { xMin: IN(-120), xMax: IN(520), yMin: 0, yMax: IN(80), zMin: IN(285), zMax: IN(290), tag: 'wall' },
-    { xMin: IN(-120), xMax: IN(520), yMin: 0, yMax: IN(80), zMin: IN(-400), zMax: IN(-395), tag: 'wall' },
+    { xMin: IN(-120), xMax: IN(1060), yMin: 0, yMax: IN(80), zMin: IN(285), zMax: IN(290), tag: 'wall' },
+    { xMin: IN(-120), xMax: IN(1060), yMin: 0, yMax: IN(80), zMin: IN(-400), zMax: IN(-395), tag: 'wall' },
     { xMin: IN(-120), xMax: IN(-115), yMin: 0, yMax: IN(80), zMin: IN(-400), zMax: IN(290), tag: 'wall' },
-    { xMin: IN(515), xMax: IN(520), yMin: 0, yMax: IN(80), zMin: IN(-400), zMax: IN(290), tag: 'wall' },
+    { xMin: IN(1055), xMax: IN(1060), yMin: 0, yMax: IN(80), zMin: IN(-400), zMax: IN(290), tag: 'wall' },
   );
 
   buildRealMadeiraBeachExterior(exteriorGroup, ceilingGroup, wallColliders, materials);
@@ -804,39 +804,53 @@ function buildRealMadeiraBeachExterior(group, ceilingGroup, wallColliders, baseM
     roofBrown: new THREE.MeshStandardMaterial({ color: 0x9b775d, roughness: 0.92 }),
     roofRidge: new THREE.MeshStandardMaterial({ color: 0x7e5f49, roughness: 0.92 }),
     terracotta: new THREE.MeshStandardMaterial({ color: 0x9c463d, roughness: 0.88 }),
-    poolDeckWhite: new THREE.MeshStandardMaterial({ color: 0xe9e8e4, roughness: 0.82 }),
-    poolWater: new THREE.MeshStandardMaterial({ color: 0x3ec5df, roughness: 0.16, metalness: 0.12 }),
-    poolWall: new THREE.MeshStandardMaterial({ color: 0x9be4f0, roughness: 0.5 }),
-    asphaltRoad: new THREE.MeshStandardMaterial({ color: 0x8e9296, roughness: 0.94 }),
-    sidewalk: new THREE.MeshStandardMaterial({ color: 0xcbc7bf, roughness: 0.9 }),
+    poolDeckWhite: new THREE.MeshStandardMaterial({ color: 0xecebe7, roughness: 0.82 }),
+    poolWater: new THREE.MeshStandardMaterial({ color: 0x3ec5df, roughness: 0.14, metalness: 0.14 }),
+    asphaltLot: new THREE.MeshStandardMaterial({ color: 0x3d4248, roughness: 0.94 }),
+    asphaltRoad: new THREE.MeshStandardMaterial({ color: 0x7e8388, roughness: 0.94 }),
+    gulfBlvdRoad: new THREE.MeshStandardMaterial({ color: 0x4b5056, roughness: 0.92 }),
+    stripeYellow: new THREE.MeshStandardMaterial({ color: 0xe6c86e, roughness: 0.8 }),
+    stripeWhite: new THREE.MeshStandardMaterial({ color: 0xf1f3f5, roughness: 0.8 }),
+    sidewalk: new THREE.MeshStandardMaterial({ color: 0xcfcac2, roughness: 0.9 }),
     grass: new THREE.MeshStandardMaterial({ color: 0x628a4f, roughness: 0.94 }),
-    foliageDark: new THREE.MeshStandardMaterial({ color: 0x376632, roughness: 0.8 }),
+    foliageDark: new THREE.MeshStandardMaterial({ color: 0x356430, roughness: 0.82 }),
     foliageLight: new THREE.MeshStandardMaterial({ color: 0x4f8341, roughness: 0.78 }),
     trunk: new THREE.MeshStandardMaterial({ color: 0x826a53, roughness: 0.92 }),
     umbrellaRed: new THREE.MeshStandardMaterial({ color: 0xb8403c, roughness: 0.72, side: THREE.DoubleSide }),
+    umbrellaCoastal: new THREE.MeshStandardMaterial({ color: 0x5c8ca3, roughness: 0.72, side: THREE.DoubleSide }),
     loungerWhite: new THREE.MeshStandardMaterial({ color: 0xf4f4f2, roughness: 0.55 }),
+    loungerPad: new THREE.MeshStandardMaterial({ color: 0x4c89a8, roughness: 0.75 }),
     windowDark: new THREE.MeshStandardMaterial({ color: 0x354756, roughness: 0.2, metalness: 0.4 }),
+    neighborOlive: new THREE.MeshStandardMaterial({ color: 0x5f6e59, roughness: 0.88 }),
+    neighborFlatRoof: new THREE.MeshStandardMaterial({ color: 0xb8b8b2, roughness: 0.9 }),
+    neighborTeal: new THREE.MeshStandardMaterial({ color: 0x3c86a8, roughness: 0.85 }),
+    neighborSlateRoof: new THREE.MeshStandardMaterial({ color: 0x6e7b85, roughness: 0.88 }),
+    carRed: new THREE.MeshStandardMaterial({ color: 0xa62c34, roughness: 0.32, metalness: 0.35 }),
+    carWhite: new THREE.MeshStandardMaterial({ color: 0xebeef2, roughness: 0.35, metalness: 0.25 }),
+    carSilver: new THREE.MeshStandardMaterial({ color: 0x9aa3ad, roughness: 0.35, metalness: 0.45 }),
+    carDark: new THREE.MeshStandardMaterial({ color: 0x2a313a, roughness: 0.35, metalness: 0.35 }),
+    carYellow: new THREE.MeshStandardMaterial({ color: 0xd9a838, roughness: 0.35, metalness: 0.3 }),
+    carTire: new THREE.MeshStandardMaterial({ color: 0x1e2024, roughness: 0.9 }),
+    fenceWhite: new THREE.MeshStandardMaterial({ color: 0xf2f2ee, roughness: 0.6 }),
   };
 
   // =========================================================================
-  // 1. GROUND PLANE, TERRACOTTA COURTYARD, WHITE POOL DECK & EAST ROAD
+  // 1. GROUND PLANE, STREETS, TERRACOTTA COURTYARD & PARKING LOT
   // =========================================================================
-  // Base earth/grass ground plane
-  const earth = new THREE.Mesh(new THREE.PlaneGeometry(140, 140), mats.grass);
+  const earth = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), mats.grass);
   earth.rotation.x = -Math.PI * 0.5;
-  earth.position.set(IN(180), IN(groundY - 0.5), IN(0));
+  earth.position.set(IN(450), IN(groundY - 0.8), IN(0));
   earth.receiveShadow = true;
   group.add(earth);
 
-  // East paved street / road (running N-S outside the Kitchen East window, x: -290..-46)
-  addBoxIn(group, -290, -46, groundY - 0.4, groundY + 0.1, -600, 600, mats.asphaltRoad, {
+  // East back street (running N-S behind the triplex kitchen window, x: -290..-46)
+  addBoxIn(group, -290, -46, groundY - 0.4, groundY + 0.1, -900, 900, mats.asphaltRoad, {
     name: 'East_Street_Road',
     castShadow: false,
   });
-  // Concrete road curb & narrow grass/walkway verge along East wall
-  addBoxIn(group, -46, -34, groundY, groundY + 1.4, -440, 340, mats.sidewalk, { castShadow: false });
+  addBoxIn(group, -46, -34, groundY, groundY + 1.4, -520, 560, mats.sidewalk, { castShadow: false });
 
-  // Terracotta-red courtyard pavers around North entry & West poolside border (matches satellite imagery!)
+  // Terracotta-red courtyard pavers around North entry & West poolside border
   addBoxIn(group, -34, 348, groundY, -0.4, PLAN.zNorth + EW, 290, mats.terracotta, {
     name: 'North_Terracotta_Walkway',
     castShadow: false,
@@ -845,67 +859,167 @@ function buildRealMadeiraBeachExterior(group, ceilingGroup, wallColliders, baseM
     name: 'West_Terracotta_Apron',
     castShadow: false,
   });
-  // Clean white concrete entry step pad right outside the 32" entry door
+  // Clean white concrete entry step pad right outside Unit 21's 32" entry door
   addBoxIn(group, 200, 260, -3.5, -0.2, PLAN.zNorth + EW, PLAN.zNorth + EW + 36, mats.poolDeckWhite, {
     castShadow: false,
   });
 
   // =========================================================================
-  // 2. SIGNATURE TURQUOISE SWIMMING POOL & WHITE POOL DECK (West of Triplex!)
+  // 2. ICONIC CURVED / CRESCENT TURQUOISE SWIMMING POOL & WHITE POOL DECK
+  //    Matches the exact curved shape from the aerial photos!
   // =========================================================================
-  // White concrete pool deck surrounding the pool (x: 348..650, z: -380..210)
-  addBoxIn(group, 348, 650, groundY, -0.3, -380, 210, mats.poolDeckWhite, {
+  // White concrete pool deck (x: 348..630, z: -360..265)
+  addBoxIn(group, 348, 630, groundY, -0.3, -360, 265, mats.poolDeckWhite, {
     name: 'Pool_Deck_White',
     castShadow: false,
   });
-  // Terracotta brick coping frame around pool perimeter
-  addBoxIn(group, 396, 566, -0.3, 0.3, -308, 128, mats.terracotta, { name: 'Pool_Coping_Main', castShadow: false });
-  // Deep turquoise pool water (main rectangular basin + angled West bay matching satellite shape!)
-  addBoxIn(group, 404, 558, -0.2, 0.5, -300, 120, mats.poolWater, { name: 'Pool_Water_Main', castShadow: false });
-  addBoxIn(group, 540, 608, -0.3, 0.3, -150, 92, mats.terracotta, { castShadow: false });
-  addBoxIn(group, 548, 600, -0.2, 0.5, -142, 84, mats.poolWater, { name: 'Pool_Water_Bay', castShadow: false });
-  // Prevent player from walking into deep water
+  // Low white pool-area perimeter fence separating pool deck from North walkway & West parking lot
+  addBoxIn(group, 348, 628, 0, 36, 260, 264, mats.fenceWhite, { castShadow: false });
+  addBoxIn(group, 624, 628, 0, 36, -180, 264, mats.fenceWhite, { castShadow: false });
+
+  // Custom curved crescent/fan-shaped turquoise pool using THREE.ShapeGeometry!
+  const makePoolShape = (inset = 0) => {
+    const s = new THREE.Shape();
+    // Shape coords map (x -> world +X, y -> world -Z via rotation.x = -PI/2)
+    // So +y in shape = South (-Z), -y in shape = North (+Z)
+    const i = inset;
+    // Start at North-East tip near Unit 21 (x=392, z=+112 -> y=-112)
+    s.moveTo(IN(392 + i), IN(-112 + i));
+    // Smooth concave North arc curving inward around the sun-lounger patio toward North-West tip (x=590, z=+76)
+    s.quadraticCurveTo(IN(498), IN(-35 + i * 1.4), IN(590 - i), IN(-76 + i));
+    // Curved West-South edge curving cleanly back toward South-West corner (x=548, z=-252)
+    s.quadraticCurveTo(IN(572 - i), IN(95), IN(548 - i), IN(252 - i));
+    // Straight South edge (x=548 -> x=424 at z=-252)
+    s.lineTo(IN(424 + i), IN(252 - i));
+    // Straight East edge running parallel to triplex back to NE corner
+    s.lineTo(IN(392 + i), IN(-112 + i));
+    return s;
+  };
+
+  // Terracotta brick pool coping border
+  const copingGeo = new THREE.ShapeGeometry(makePoolShape(0), 28);
+  const copingMesh = new THREE.Mesh(copingGeo, mats.terracotta);
+  copingMesh.rotation.x = -Math.PI * 0.5;
+  copingMesh.position.y = IN(0.15);
+  copingMesh.receiveShadow = true;
+  copingMesh.name = 'Pool_Coping_Curved';
+  group.add(copingMesh);
+
+  // Shimmering turquoise pool water slightly inset inside terracotta coping
+  const waterGeo = new THREE.ShapeGeometry(makePoolShape(9), 28);
+  const waterMesh = new THREE.Mesh(waterGeo, mats.poolWater);
+  waterMesh.rotation.x = -Math.PI * 0.5;
+  waterMesh.position.y = IN(0.45);
+  waterMesh.name = 'Pool_Water_Curved';
+  group.add(waterMesh);
+
+  // Prevent player from walking into the swimming pool
   wallColliders.push({
-    xMin: IN(400),
-    xMax: IN(602),
+    xMin: IN(394),
+    xMax: IN(582),
     yMin: 0,
     yMax: IN(40),
-    zMin: IN(-304),
-    zMax: IN(124),
+    zMin: IN(-250),
+    zMax: IN(96),
     tag: 'wall',
   });
 
-  // Red poolside patio umbrella + lounge chairs (right where Image 2 shows them near North-West of pool!)
-  const umbX = 485;
-  const umbZ = 162;
-  const pole = new THREE.Mesh(new THREE.CylinderGeometry(IN(1.1), IN(1.1), IN(92), 12), mats.loungerWhite);
-  pole.position.set(IN(umbX), IN(46), IN(umbZ));
-  pole.castShadow = true;
-  group.add(pole);
-  const canopy = new THREE.Mesh(new THREE.ConeGeometry(IN(48), IN(18), 8), mats.umbrellaRed);
-  canopy.position.set(IN(umbX), IN(90), IN(umbZ));
-  canopy.castShadow = true;
-  group.add(canopy);
+  // Poolside Beach Umbrellas (matching Image 1 & 2: coastal & red umbrellas around North/South deck)
+  const addUmbrella = (ux, uz, mat) => {
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(IN(1.0), IN(1.0), IN(88), 10), mats.loungerWhite);
+    pole.position.set(IN(ux), IN(44), IN(uz));
+    pole.castShadow = true;
+    group.add(pole);
+    const canopy = new THREE.Mesh(new THREE.ConeGeometry(IN(44), IN(16), 8), mat);
+    canopy.position.set(IN(ux), IN(86), IN(uz));
+    canopy.castShadow = true;
+    group.add(canopy);
+  };
+  addUmbrella(486, 152, mats.umbrellaRed);
+  addUmbrella(404, 212, mats.umbrellaCoastal);
+  addUmbrella(568, 206, mats.umbrellaCoastal);
+  addUmbrella(444, -310, mats.umbrellaCoastal);
 
-  // Poolside white lounge chairs facing the pool
-  for (const lz of [136, 168, 200]) {
-    addBoxIn(group, 395, 452, 8, 12, lz - 11, lz + 11, mats.loungerWhite);
-    addBoxIn(group, 395, 412, 12, 24, lz - 11, lz + 11, mats.loungerWhite);
-    addBoxIn(group, 398, 402, 0, 8, lz - 10, lz + 10, mats.loungerWhite, { castShadow: false });
-    addBoxIn(group, 446, 450, 0, 8, lz - 10, lz + 10, mats.loungerWhite, { castShadow: false });
+  // Poolside white lounge chairs with blue cushions along North patio arc
+  for (const [lx, lz] of [[420, 140], [452, 168], [516, 178], [552, 156]]) {
+    addBoxIn(group, lx - 11, lx + 11, 8, 12, lz - 28, lz + 28, mats.loungerWhite);
+    addBoxIn(group, lx - 10, lx + 10, 12, 14, lz - 26, lz + 26, mats.loungerPad, { castShadow: false });
+    addBoxIn(group, lx - 11, lx + 11, 12, 24, lz + 12, lz + 28, mats.loungerWhite);
   }
 
   // =========================================================================
-  // 3. TWO CONNECTED NEIGHBOR CONDOS SOUTH OF UNIT 21 + SHARED BROWN HIP ROOF
-  //    Unit 21: z = 0..185.25" (North / left-most unit)
-  //    Unit 22 (middle) & Unit 23 (south): z = -376..-6"
+  // 3. CENTRAL ASPHALT PARKING LOT, ANGLED STRIPES, PARKED CARS & GULF BLVD
   // =========================================================================
-  // Connected neighboring condos body (matches exact 23'-10" width x:-6..292, height 121")
+  // Dark asphalt parking lot West of the pool deck (x: 630..1195, z: -265..265)
+  addBoxIn(group, 630, 1195, groundY - 0.3, -0.35, -265, 265, mats.asphaltLot, {
+    name: 'Central_Parking_Lot',
+    castShadow: false,
+  });
+  // Terracotta border walkways lining North & South edges of parking lot
+  addBoxIn(group, 630, 1185, groundY, 0.2, 265, 290, mats.terracotta, { castShadow: false });
+  addBoxIn(group, 630, 1185, groundY, 0.2, -290, -265, mats.terracotta, { castShadow: false });
+
+  // Yellow angled parking stall lines along North (+Z) & South (-Z) sides of lot
+  for (let px = 685; px <= 1110; px += 92) {
+    // North row stripes
+    const sN = new THREE.Mesh(new THREE.BoxGeometry(IN(5), IN(0.5), IN(145)), mats.stripeYellow);
+    sN.position.set(IN(px), IN(0.05), IN(188));
+    sN.rotation.y = 0.28;
+    group.add(sN);
+    // South row stripes
+    const sS = new THREE.Mesh(new THREE.BoxGeometry(IN(5), IN(0.5), IN(145)), mats.stripeYellow);
+    sS.position.set(IN(px), IN(0.05), IN(-188));
+    sS.rotation.y = -0.28;
+    group.add(sS);
+  }
+
+  // Stylized parked cars in the lot (matching the aerial views!)
+  const addCar = (cx, cz, yaw, bodyMat) => {
+    const car = new THREE.Group();
+    car.position.set(IN(cx), IN(0), IN(cz));
+    car.rotation.y = yaw;
+    // Lower chassis
+    addBoxIn(car, -35, 35, 9, 28, -82, 82, bodyMat);
+    // Cabin greenhouse
+    addBoxIn(car, -31, 31, 28, 49, -40, 32, bodyMat);
+    addBoxIn(car, -31.5, 31.5, 30, 46, -34, 26, mats.windowDark, { castShadow: false });
+    // 4 tires
+    for (const [wx, wz] of [[-33, -52], [33, -52], [-33, 52], [33, 52]]) {
+      const wheel = new THREE.Mesh(new THREE.CylinderGeometry(IN(11), IN(11), IN(7), 12), mats.carTire);
+      wheel.rotation.z = Math.PI * 0.5;
+      wheel.position.set(IN(wx), IN(11), IN(wz));
+      car.add(wheel);
+    }
+    group.add(car);
+  };
+  addCar(710, 175, 0.28, mats.carYellow);
+  addCar(802, 175, 0.28, mats.carDark);
+  addCar(894, 175, 0.28, mats.carWhite);
+  addCar(986, 175, 0.28, mats.carSilver);
+  addCar(712, -165, -0.35, mats.carRed);
+  addCar(805, -172, -0.35, mats.carSilver);
+  addCar(992, -175, -0.32, mats.carWhite);
+
+  // Gulf Blvd sidewalk + 4-lane coastal boulevard along the far West edge (x: 1195..1560)
+  addBoxIn(group, 1195, 1255, groundY, 1.2, -900, 900, mats.sidewalk, { castShadow: false });
+  addBoxIn(group, 1255, 1560, groundY - 0.4, groundY + 0.2, -900, 900, mats.gulfBlvdRoad, {
+    name: 'Gulf_Blvd_Road',
+    castShadow: false,
+  });
+  // Solid edge line & dashed lane markings on Gulf Blvd
+  addBoxIn(group, 1272, 1278, groundY + 0.25, groundY + 0.45, -900, 900, mats.stripeWhite, { castShadow: false });
+  for (let dz = -800; dz <= 800; dz += 140) {
+    addBoxIn(group, 1385, 1392, groundY + 0.25, groundY + 0.45, dz, dz + 55, mats.stripeWhite, { castShadow: false });
+  }
+
+  // =========================================================================
+  // 4. TWO CONNECTED NEIGHBOR CONDOS SOUTH OF UNIT 21 + SHARED BROWN HIP ROOF
+  // =========================================================================
   addBoxIn(group, -EW, PLAN.xWest + EW, groundY, H + 5, -376, -EW, mats.stuccoWhite, {
     colliders: wallColliders,
     name: 'Connected_Neighbor_Condos',
   });
-  // Terracotta fascia trim stripe along eaves: neighbor condos in exteriorGroup, Unit 21 cap in ceilingGroup (so Dollhouse cuts away cleanly!)
+  // Terracotta fascia trim stripe along eaves: neighbor condos in exteriorGroup, Unit 21 cap in ceilingGroup
   addBoxIn(group, -EW - 4, PLAN.xWest + EW + 4, H + 2, H + 8, -382, 0, mats.terracotta, {
     name: 'Triplex_Eave_Fascia_Neighbors',
     castShadow: false,
@@ -914,15 +1028,13 @@ function buildRealMadeiraBeachExterior(group, ceilingGroup, wallColliders, baseM
     name: 'Triplex_Eave_Fascia_Unit21',
     castShadow: false,
   });
-  // Neighboring condos' poolside windows on West facade (+X) so exterior looks authentic!
+  // Neighboring condos' poolside windows on West facade (+X)
   for (const [z1, z2] of [[-168, -28], [-352, -212]]) {
     addBoxIn(group, PLAN.xWest + EW - 0.5, PLAN.xWest + EW + 1.2, 30, 88, z1, z2, mats.windowDark, { castShadow: false });
     addBoxIn(group, PLAN.xWest + EW - 0.8, PLAN.xWest + EW + 1.8, 28, 32, z1 - 3, z2 + 3, baseMats.trimWhite, { castShadow: false });
     addBoxIn(group, PLAN.xWest + EW - 0.8, PLAN.xWest + EW + 1.8, 86, 90, z1 - 3, z2 + 3, baseMats.trimWhite, { castShadow: false });
   }
 
-  // Warm Brown-Shingle Hipped Roof over Neighbor Condos (always visible) + Unit 21 Roof Section (in ceilingGroup so Dollhouse cuts it cleanly!)
-  // Neighbor roof body (z: -386 .. 0, pitched ridge running N-S at x = 143")
   buildHipRoofSection(group, {
     xMin: -EW - 12,
     xMax: PLAN.xWest + EW + 12,
@@ -935,7 +1047,6 @@ function buildRealMadeiraBeachExterior(group, ceilingGroup, wallColliders, baseM
     roofMat: mats.roofBrown,
     ridgeMat: mats.roofRidge,
   });
-  // Unit 21 roof hip cap (lives in ceilingGroup so it shows outside in Walkthrough & lifts off in Dollhouse/Top-Down!)
   buildHipRoofSection(ceilingGroup, {
     xMin: -EW - 12,
     xMax: PLAN.xWest + EW + 12,
@@ -950,30 +1061,68 @@ function buildRealMadeiraBeachExterior(group, ceilingGroup, wallColliders, baseM
   });
 
   // =========================================================================
-  // 4. NEIGHBORING BEACH COTTAGES (North across courtyard & East across road)
+  // 5. FULL SURROUNDING RESORT COTTAGES & NEIGHBORING BUILDINGS (from aerials!)
   // =========================================================================
-  // North neighboring cottage across the terracotta courtyard walkway (left of triplex in Image 2)
-  addBoxIn(group, 10, 290, groundY, 118, 305, 470, mats.stuccoWhite, { name: 'North_Neighbor_Cottage' });
+  const addCottage = (x1, x2, z1, z2, heightIn, roofPeakIn, name) => {
+    addBoxIn(group, x1, x2, groundY, heightIn, z1, z2, mats.stuccoWhite, { name });
+    buildHipRoofSection(group, {
+      xMin: x1 - 10,
+      xMax: x2 + 10,
+      zMin: z1 - 10,
+      zMax: z2 + 10,
+      eaveY: heightIn,
+      ridgeY: heightIn + roofPeakIn,
+      hipSouth: true,
+      hipNorth: true,
+      roofMat: mats.roofBrown,
+      ridgeMat: mats.roofRidge,
+    });
+    // Subtle front/side windows
+    const zm = (z1 + z2) * 0.5;
+    addBoxIn(group, x1 + 30, x2 - 30, 38, 78, z1 - 1, z1 + 1, mats.windowDark, { castShadow: false });
+    if (heightIn > 155) {
+      addBoxIn(group, x1 + 30, x2 - 30, 118, 152, z1 - 1, z1 + 1, mats.windowDark, { castShadow: false });
+    }
+    addBoxIn(group, x1 - 1, x1 + 1, 38, 78, zm - 36, zm + 36, mats.windowDark, { castShadow: false });
+  };
+
+  // NORTH ROW: 4 charming 2-story white-stucco brown-roofed beach cottages (14134, pool cottage, 14141, 14151)
+  addCottage(0, 260, 305, 490, 175, 76, 'North_Cottage_14134');
+  addCottage(295, 585, 305, 495, 180, 78, 'North_Cottage_Poolside');
+  addCottage(625, 925, 305, 500, 180, 78, 'North_Cottage_14141');
+  addCottage(965, 1180, 305, 505, 150, 68, 'North_Cottage_14151');
+
+  // SOUTH ROW: Poolside wing + parking-lot row + Gulf Blvd front cottage
+  addCottage(510, 650, -490, -295, 126, 56, 'South_Poolside_Cabana');
+  addCottage(660, 965, -485, -295, 142, 64, 'South_Row_Condos');
+  addCottage(1000, 1180, -490, -295, 134, 62, 'South_GulfBlvd_Office');
+
+  // Adjacent South-East olive-green 2-story flat-roof apartment building (top-right in Image 2)
+  addBoxIn(group, 25, 390, groundY, 198, -760, -445, mats.neighborOlive, { name: 'Neighbor_SE_Building' });
+  addBoxIn(group, 18, 398, 196, 206, -768, -438, mats.neighborFlatRoof);
+  // Adjacent South-West coastal teal beach house (bottom-right in Image 2)
+  addBoxIn(group, 500, 880, groundY, 215, -780, -535, mats.neighborTeal, { name: 'Neighbor_SW_TealHouse' });
   buildHipRoofSection(group, {
-    xMin: -2,
-    xMax: 302,
-    zMin: 295,
-    zMax: 480,
-    eaveY: 118,
-    ridgeY: 192,
+    xMin: 486,
+    xMax: 894,
+    zMin: -794,
+    zMax: -522,
+    eaveY: 215,
+    ridgeY: 295,
     hipSouth: true,
     hipNorth: true,
-    roofMat: mats.roofBrown,
-    ridgeMat: mats.roofRidge,
+    roofMat: mats.neighborSlateRoof,
+    ridgeMat: mats.neighborSlateRoof,
   });
+
   // Neighbor building across the East road (visible faintly through kitchen window)
   addBoxIn(group, -520, -330, groundY, 126, -240, 240, mats.stuccoWhite, { name: 'Across_Street_Building' });
   addBoxIn(group, -530, -320, 126, 170, -250, 250, mats.roofBrown);
 
   // =========================================================================
-  // 5. CLEAN COASTAL TROPICAL SHRUBS & PALM TREES (Framed cleanly — never blocking view!)
+  // 6. TROPICAL PALMS, CYPRESS & COURTYARD SHRUBS (Positioned per aerial photos)
   // =========================================================================
-  const addPalm = (xIn, zIn, heightFt = 15) => {
+  const addPalm = (xIn, zIn, heightFt = 16) => {
     const palm = new THREE.Group();
     palm.position.set(IN(xIn), IN(groundY), IN(zIn));
     const hM = IN(heightFt * 12);
@@ -1001,16 +1150,24 @@ function buildRealMadeiraBeachExterior(group, ceilingGroup, wallColliders, baseM
     group.add(s);
   };
 
-  // Tropical foliage placed per satellite photo (framing the pool & courtyard nicely without blocking windows!)
-  addPalm(332, -8, 17);    // Between Unit 21 & Unit 22 poolside
-  addPalm(335, -185, 19);  // Between Unit 22 & Unit 23 poolside
-  addPalm(362, 232, 16);   // North-West courtyard corner
-  addPalm(-36, -24, 15);   // Street-side tropical palm
+  // Tall cypress accent near South parking lot corner (visible in Image 1 & 2!)
+  const cypress = new THREE.Mesh(new THREE.ConeGeometry(IN(36), IN(240), 9), mats.foliageDark);
+  cypress.position.set(IN(965), IN(groundY + 120), IN(-310));
+  cypress.castShadow = true;
+  group.add(cypress);
+
+  addPalm(332, -8, 17);
+  addPalm(335, -185, 19);
+  addPalm(362, 232, 16);
+  addPalm(605, 228, 16);
+  addPalm(615, -248, 17);
+  addPalm(-36, -24, 15);
   addShrub(320, -18, 22, 36);
   addShrub(322, -55, 24, 42);
   addShrub(320, 178, 18, 28);
   addShrub(36, 260, 22, 34);
   addShrub(165, 272, 20, 32);
+  addShrub(608, 18, 22, 34);
 }
 
 // Helper: Clean brown-shingle pitched / hip roof geometry from custom BufferGeometry

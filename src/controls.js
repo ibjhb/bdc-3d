@@ -50,7 +50,7 @@ export class WalkthroughController {
     this.orbit.dampingFactor = 0.08;
     this.orbit.maxPolarAngle = Math.PI * 0.49;
     this.orbit.minDistance = 1.5;
-    this.orbit.maxDistance = 24;
+    this.orbit.maxDistance = 48;
     this.orbit.target.set(IN(PLAN.widthIn * 0.5), IN(24), IN(PLAN.depthIn * 0.5));
     this.orbit.enabled = false;
 
@@ -67,7 +67,7 @@ export class WalkthroughController {
     this.orbit.dampingFactor = 0.08;
     this.orbit.maxPolarAngle = Math.PI * 0.49;
     this.orbit.minDistance = 1.5;
-    this.orbit.maxDistance = 24;
+    this.orbit.maxDistance = 48;
     this.orbit.target.set(IN(PLAN.widthIn * 0.5), IN(18), IN(PLAN.depthIn * 0.5));
     this.orbit.enabled = this.mode !== 'walk';
     this._bindCanvasEvents();
