@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unit 21 • 3D Interactive Walkthrough — 14141 Gulf Blvd, Madeira Beach</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="scene-canvas" tabindex="0"></canvas>
+
+    <!-- Crosshair (shown in Walkthrough mode) -->
+    <div id="crosshair" aria-hidden="true">
+      <div class="crosshair-dot"></div>
+    </div>
+
+    <!-- Top-Left Header & Current Room Badge -->
+    <div id="hud-header" class="glass-panel">
+      <div class="title-row">
+        <span class="unit-badge">UNIT 21</span>
+        <div>
+          <h1>14141 Gulf Blvd • Madeira Beach</h1>
+          <p class="meta">23'-10" × 15'-5 1/4" (368 SF) • Ceiling ~10'-1"</p>
+        </div>
+      </div>
+      <div class="room-indicator">
+        <span class="pulse-dot"></span>
+        <span id="current-room-name">Main Room</span>
+        <span id="current-room-sub" class="room-sub">Living &amp; Sleeping</span>
+      </div>
+    </div>
+
+    <!-- Top-Center Camera Mode Switcher -->
+    <div id="mode-bar" class="glass-panel">
+      <button class="mode-btn active" data-mode="walk" title="First-Person Walkthrough (Key 1)">
+        <span class="key-hint">1</span> Walkthrough
+      </button>
+      <button class="mode-btn" data-mode="dollhouse" title="3D Cutaway Dollhouse (Key 2)">
+        <span class="key-hint">2</span> Dollhouse 3D
+      </button>
+      <button class="mode-btn" data-mode="plan" title="Overhead Floor Plan View (Key 3)">
+        <span class="key-hint">3</span> Top-Down Plan
+      </button>
+    </div>
+
+    <!-- Right Controls Drawer -->
+    <aside id="control-drawer" class="glass-panel">
+      <div class="drawer-header">
+        <h2>Layers &amp; Controls</h2>
+        <button id="btn-collapse" class="icon-btn" title="Hide/Show Panel (Key H)">−</button>
+      </div>
+
+      <div id="drawer-body">
+        <section class="section">
+          <h3>Visibility Layers</h3>
+          <label class="toggle-row">
+            <span>Coastal Furniture</span>
+            <input type="checkbox" id="toggle-furniture" checked />
+          </label>
+          <label class="toggle-row">
+            <span>Fixtures &amp; Appliances</span>
+            <input type="checkbox" id="toggle-fixtures" checked />
+          </label>
+          <label class="toggle-row">
+            <span>Architectural White-Box</span>
+            <input type="checkbox" id="toggle-whitebox" />
+          </label>
+          <label class="toggle-row">
+            <span>Black Ceiling (~10'-1")</span>
+            <input type="checkbox" id="toggle-ceiling" checked />
+          </label>
+          <label class="toggle-row">
+            <span>Measurements &amp; Scope (1–12)</span>
+            <input type="checkbox" id="toggle-overlay" />
+          </label>
+        </section>
+
+        <section class="section">
+          <h3>Jump to Room</h3>
+          <div id="room-buttons" class="chip-grid"></div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h3>Doors</h3>
+            <button id="btn-all-doors" class="mini-btn">Open All</button>
+          </div>
+          <div id="door-buttons" class="chip-grid"></div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h3>Lights &amp; Fan</h3>
+            <button id="btn-all-lights" class="mini-btn">All Off</button>
+          </div>
+          <div id="light-buttons" class="chip-grid"></div>
+        </section>
+
+        <section class="section">
+          <h3>3D Model Export</h3>
+          <button id="btn-export-glb" class="primary-btn">Export .GLB (Blender / Unity)</button>
+          <p class="export-hint">Exports currently visible layers to standard glTF binary.</p>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Bottom-Left Live 2D Minimap -->
+    <div id="minimap-panel" class="glass-panel">
+      <div class="minimap-header">
+        <span>Floor Plan Radar</span>
+        <span class="minimap-tip">Click room to jump</span>
+      </div>
+      <canvas id="minimap-canvas" width="248" height="176"></canvas>
+    </div>
+
+    <!-- Mobile Virtual Joystick (auto-shown on touch devices in Walkthrough mode) -->
+    <div id="mobile-joystick" aria-hidden="true">
+      <div id="mobile-joystick-knob"></div>
+    </div>
+
+    <!-- Center-Bottom Action Prompt & Controls Bar -->
+    <div id="interact-prompt" class="hidden">
+      <span class="prompt-key">E</span>
+      <span id="interact-text">Open Door</span>
+    </div>
+
+    <div id="controls-bar" class="glass-panel">
+      <span><b>Click Scene</b> Mouse-Look</span>
+      <span><b>WASD</b> Walk/Strafe</span>
+      <span><b>← →</b> Turn</span>
+      <span><b>Shift</b> Sprint</span>
+      <span><b>C</b> Crouch</span>
+      <span><b>E / Click</b> Doors &amp; Switches</span>
+      <span><b>M</b> Measurements</span>
+      <span><b>ESC</b> Unlock Mouse</span>
+    </div>
+
+    <!-- Scope of Work Tag Inspector Card -->
+    <div id="scope-card" class="glass-panel hidden">
+      <div class="scope-card-head">
+        <span id="scope-card-badge" class="scope-badge">#1</span>
+        <h3 id="scope-card-title">Scope Item</h3>
+        <button id="scope-card-close" class="icon-btn">×</button>
+      </div>
+      <p id="scope-card-body"></p>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
