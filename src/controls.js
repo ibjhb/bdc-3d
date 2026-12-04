@@ -220,8 +220,8 @@ export class WalkthroughController {
           if (Math.abs(dx) + Math.abs(dy) > 4) this.lookTouchMoved = true;
           this.lastTouch = { x: t.clientX, y: t.clientY };
           const sens = 0.0052;
-          this.yaw += dx * sens;
-          this.pitch = THREE.MathUtils.clamp(this.pitch + dy * sens, -1.38, 1.38);
+          this.yaw -= dx * sens;
+          this.pitch = THREE.MathUtils.clamp(this.pitch - dy * sens, -1.38, 1.38);
           break;
         }
       }
